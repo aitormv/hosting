@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Práctica WEBVR</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="script.js" defer></script>
+    <script src="https://aframe.io/releases/1.8.0/aframe.min.js"></script>
+  </head>
+  <body>
+    <!--Raycast-->
+    <a-scene cursor="rayOrigin: mouse" raycaster="objects: .modelo">
+      <!--Cámara, cursor y texto-->
+      <a-entity camera look-controls position="10 0 170" near="1">
+        <a-entity
+          cursor="fuse: true; fuseTimeout: 500"
+          position="0 0.25 -1"
+          geometry="primitive: ring; radiusInner: 0.02; radiusOuter: 0.03"
+          material="color: red; shader: flat">
+        </a-entity>
+        <a-entity
+          id="texto"
+          text="value: Puntuacion: 0; color: #ff0000; align: center; width: 4"
+          position="0 3 -5"></a-entity>
+      </a-entity>
+      <!--Árboles-->
+      <a-cylinder
+        position="-20 0.75 20"
+        radius="5"
+        height="70"
+        color="#885800"
+        src="imagenes/images_specular.png"></a-cylinder>
+      <a-sphere position="0 40 20" radius="20" color="#00ff71"></a-sphere>
+      <a-sphere position="-20 45 20" radius="20" color="#00ff71"></a-sphere>
+      <a-sphere position="-30 40 20" radius="20" color="#00ff71"></a-sphere>
+      <a-cylinder
+        position="60 0.75 -4"
+        radius="5"
+        height="70"
+        color="#885800"
+        src="imagenes/images_specular.png"></a-cylinder>
+      <a-sphere position="60 55 -4" radius="20" color="#00ff71"></a-sphere>
+      <a-sphere position="50 50 -4" radius="20" color="#00ff71"></a-sphere>
+      <a-sphere position="70 50 -4" radius="20" color="#00ff71"></a-sphere>
+      <a-cylinder
+        position="40 0.75 30"
+        radius="5"
+        height="70"
+        color="#885800"
+        src="imagenes/images_specular.png"></a-cylinder>
+      <a-sphere position="40 50 30" radius="20" color="#00ff71"></a-sphere>
+      <a-sphere position="30 40 30" radius="20" color="#00ff71"></a-sphere>
+      <a-sphere position="50 30 30" radius="10" color="#00ff71"></a-sphere>
+      <!--Persona-->
+      <a-box
+        class="modelo"
+        position="1 -15 -9"
+        height="20"
+        width="10"
+        depth="5"
+        rotation="0 0 0"
+        color="#bb7bc8"></a-box>
+      <a-box
+        class="modelo"
+        position="8.5 -10 -9"
+        height="10"
+        width="5"
+        depth="5"
+        rotation="0 0 0"
+        color="#8e6394"></a-box>
+      <a-sphere class="modelo" position="8.5 -16 -8" radius="2" color="#fa00ff"></a-sphere>
+      <a-box
+        class="modelo"
+        position="-6.5e -10 -9"
+        height="10"
+        width="5"
+        depth="5"
+        rotation="0 0 0"
+        color="#8e6394"></a-box>
+      <a-sphere class="modelo" position="-6.5 -16 -8" radius="2" color="#fa00ff"></a-sphere>
+      <a-box
+        class="modelo"
+        position="3 -30 -9"
+        height="10"
+        width="3"
+        depth="5"
+        rotation="0 0 0"
+        color="#8e6394"></a-box>
+      <a-box
+        class="modelo"
+        position="-1 -30 -9"
+        height="10"
+        width="3"
+        depth="5"
+        rotation="0 0 0"
+        color="#8e6394"></a-box>
+      <a-sphere
+        class="modelo"
+        position="1 -1 -9s"
+        radius="5"
+        color="#2dceef"
+        src="imagenes/images_normal.png"></a-sphere>
+      <a-sphere class="modelo" position="0 1.25 -5" radius="1.25" color="#EF2D5E"></a-sphere>
+      <a-sphere class="modelo" position="0 1.25 -4" radius="0.5" color="#2d74ef"></a-sphere>
+      <a-sphere class="modelo" position="3 1.25 -5" radius="1.25" color="#EF2D5E"></a-sphere>
+      <a-sphere class="modelo" position="3 1.25 -4" radius="0.5" color="#2d74ef"></a-sphere>
+      <a-cylinder class="modelo" position="1.5 0.75 -4" radius="0.5" height="1.5" color="#FFC65D"></a-cylinder>
+      <a-cylinder
+        class="modelo"
+        position="1.5 -2 -4"
+        rotation="0 0 90"
+        radius="0.2"
+        height="1.5"
+        color="#79ff5d"></a-cylinder>
+      <!--Modelo 3D-->
+      <a-assets>
+        <a-asset-item id="banco-obj" src="/uhh56chc6eps-Bench/Bench/Obj/Bench_HighRes.obj"></a-asset-item>
+        <a-asset-item id="banco-mtl" src="/uhh56chc6eps-Bench/Bench/Obj/Bench_HighRes.mtl"></a-asset-item>
+      </a-assets>
+      <a-entity
+        obj-model="obj: #banco-obj; mtl: #banco-mtl"
+        scale="0.3 0.3 0.3"
+        position="-30 -40 50"
+        animation="property: position;
+      to: -29 -39 49;
+      dur: 1000;
+      dir: alternate;
+      loop: true;
+      easing: easeInOutSine"></a-entity>
+      <!--Suelo-->
+      <a-plane position="10 -40 0" rotation="-90 0 0" width="200" height="200" color="#7BC8A4"></a-plane>
+      <!--Cielo-->
+      <a-sky color="#fffa00" radius="150" src="imagenes/Atardecer_M%C3%A1laga_2.jpg"></a-sky>
+    </a-scene>
+  </body>
+</html>
