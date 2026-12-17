@@ -1,0 +1,5 @@
+a-scene .a-canvas {
+    cursor:
+        url("./imagenes/cursor.png") 16 16,
+        crosshair !important;
+}
